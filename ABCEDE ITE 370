@@ -1,0 +1,22 @@
+import hashlib
+
+def hash_password(password):
+    # Convert password to bytes
+    password_bytes = password.encode('utf-8')
+    
+    # Create SHA-256 hash object
+    hashed = hashlib.sha256(password_bytes)
+    
+    # Convert to hexadecimal format
+    return hashed.hexdigest()
+
+def main():
+    password = input("Enter your password: ")
+    
+    hashed_password = hash_password(password)
+    
+    print("\nOriginal Password:", password)
+    print("Hashed Password:", hashed_password)
+
+if __name__ == "__main__":
+    main()
